@@ -9,7 +9,8 @@ test('homepage renders without console errors or broken internal links', async (
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Learn How Real Work Is Done');
   await expect(page.locator('.stage-photo img').first()).toHaveAttribute('src', '/assets/academy-hero.png');
   await expect(page.locator('.stage-photo img').first()).toHaveJSProperty('naturalWidth', 1335);
-  await expect(page.locator('#student-work .student-project-card')).toHaveCount(4);
+  await expect(page.locator('.student-showcase')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Student Work', exact: true })).toHaveCount(0);
   const internalLinks = await page.locator('a[href^="/"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
   for (const href of [...new Set(internalLinks)]) {
     const response = await page.request.get(href);
@@ -62,7 +63,7 @@ test('course pages have normalized metadata and unknown routes are noindex', asy
   const canonicalPath = await page.locator('link[rel="canonical"]').evaluate((link) => new URL(link.href).pathname);
   expect(canonicalPath).toBe('/courses/video-editing');
   await page.goto('/not-a-real-route');
-  await expect(page.getByRole('heading', { name: "This page isn't here." })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
@@ -83,25 +84,15 @@ test('learning guides are indexable, structured and connected to their courses',
   await expect(page).toHaveURL(/\/courses\/video-editing$/);
 });
 
-test('student showcase filters published projects and exposes its course CTAs', async ({ page }) => {
+test('student project showcase and route have been removed', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.student-showcase')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /student work/i })).toHaveCount(0);
   await page.goto('/student-work');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Leave with work');
-  await expect(page.locator('.student-project-card')).toHaveCount(4);
-  const projectCount = page.locator('.student-project-stat-number');
-  await projectCount.scrollIntoViewIfNeeded();
-  await expect(projectCount).toHaveText('04');
-  const filterHeights = await page.locator('.student-project-filter').evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().height));
-  expect(filterHeights.every((height) => height >= 44)).toBe(true);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  await page.getByRole('button', { name: 'Motion graphics' }).click();
-  await expect(page.locator('.student-project-card')).toHaveCount(1);
-  await expect(page.getByRole('heading', { name: 'Student Showreel' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Motion graphics' })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'All projects' }).click();
-  await expect(page.locator('.student-project-card')).toHaveCount(4);
-  await expect(page.getByRole('link', { name: /Explore video editing/ })).toHaveAttribute('href', '/courses/video-editing');
-  const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) => scripts.map((script) => JSON.parse(script.textContent)));
-  expect(schemas.some((schema) => schema['@type'] === 'ItemList' && schema.numberOfItems === 4)).toBe(true);
+  await expect(page.getByRole('heading', { name: "This page isn't here." })).toBeVisible();
+  await expect(page).toHaveTitle('Page not found | Vande Digital Academy');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
 
 test('student proof sections filter gallery photos and provide accessible certificate previews', async ({ page }) => {

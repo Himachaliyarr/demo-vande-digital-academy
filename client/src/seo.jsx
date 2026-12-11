@@ -2,7 +2,6 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { courses, faqs } from './data.js';
 import { guideMetadata } from './guideMetadata.js';
-import { studentProjects } from './studentProjects.js';
 
 const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://academy.vandedigital.com').replace(/\/$/, '');
 const pageCopy = {
@@ -10,14 +9,12 @@ const pageCopy = {
   '/courses': { title: 'Digital Courses in Jodhpur | Vande Digital Academy', description: 'Compare video editing, digital marketing, performance marketing and AI content creation programs from Vande Digital Academy. Confirm current course format and batch availability.' },
   '/workshop': { title: 'Workshop & Course Enquiries | Vande Digital Academy', description: 'Ask Vande Digital Academy about courses, workshop options and visiting the Jodhpur learning centre.' },
   '/about': { title: 'About Vande Digital Academy | Jodhpur', description: 'Vande Digital Academy is based in Jodhpur and teaches video editing, digital marketing, performance marketing and AI content creation through practical projects and mentor feedback.' },
-  '/student-work': { title: 'Student Project Showcase | Vande Digital Academy', description: 'Explore four published student video projects spanning short-form video, motion graphics, viral-style edits and speed ramps at Vande Digital Academy in Jodhpur.' },
   '/learning-guides': { title: 'Learning Guides for Digital Skills | Vande Digital Academy', description: 'Practical guides to video editing, digital marketing and AI content creation from Vande Digital Academy in Jodhpur.' },
 };
 const pageLabels = {
   '/courses': 'Courses',
   '/workshop': 'Workshop',
   '/about': 'About',
-  '/student-work': 'Student work',
   '/learning-guides': 'Learning guides',
 };
 
@@ -43,11 +40,10 @@ export default function SEO() {
       ? { title: 'Page not found | Vande Digital Academy', description: 'This page could not be found. Browse Vande Digital Academy courses in Jodhpur or return to the homepage.' }
       : pageCopy[path] || { title: 'Vande Digital Academy | Admin', description: pageCopy['/'].description };
   const canonical = `${siteUrl}${path}`;
-  const projectShowcase = path === '/student-work';
-  const socialImageName = course?.imageName || guide?.imageName || (projectShowcase ? studentProjects[0].imageName : 'academy-hero.png');
-  const socialImageWidth = course?.imageWidth || guide?.imageWidth || (projectShowcase ? studentProjects[0].imageWidth : 1335);
-  const socialImageHeight = course?.imageHeight || guide?.imageHeight || (projectShowcase ? studentProjects[0].imageHeight : 1178);
-  const socialImageAlt = course?.title || guide?.imageAlt || (projectShowcase ? studentProjects[0].imageAlt : 'Vande Digital Academy editing studio in Jodhpur');
+  const socialImageName = course?.imageName || guide?.imageName || 'academy-hero.png';
+  const socialImageWidth = course?.imageWidth || guide?.imageWidth || 1335;
+  const socialImageHeight = course?.imageHeight || guide?.imageHeight || 1178;
+  const socialImageAlt = course?.title || guide?.imageAlt || 'Vande Digital Academy editing studio in Jodhpur';
   const breadcrumbItems = [{ name: 'Home', item: `${siteUrl}/` }];
   if (course) {
     breadcrumbItems.push({ name: 'Courses', item: `${siteUrl}/courses` });
@@ -141,24 +137,6 @@ export default function SEO() {
       '@type': 'ListItem',
       position: index + 1,
       item: { '@type': 'Article', headline: item.title, url: `${siteUrl}${item.path}`, description: item.description },
-    })),
-  });
-  if (path === '/' || projectShowcase) schemas.push({
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Vande Digital Academy student project showcase',
-    numberOfItems: studentProjects.length,
-    itemListElement: studentProjects.map((project, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'CreativeWork',
-        name: project.title,
-        description: project.description,
-        image: `${siteUrl}/assets/${project.imageName}`,
-        genre: project.category,
-        inLanguage: 'en-IN',
-      },
     })),
   });
   if (path === '/') schemas.push({

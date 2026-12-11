@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { guideMetadata } from './guideMetadata.js';
 import { learningGuideContent } from './learningGuides.js';
@@ -22,19 +21,15 @@ function GuidesIndex() {
   return <main className="inner-page learning-guides-page">
     <div className="container">
       <Breadcrumbs items={[{ label: 'Learning guides' }]}/>
-      <div className="eyebrow">LEARNING GUIDES</div>
-      <h1>Practical guides for<br/><em>digital skills.</em></h1>
-      <p className="inner-intro">Clear, practical guidance for planning edits, building marketing content and using AI responsibly. Start with a guide, then explore the related academy program.</p>
+      <h1>Learning guides</h1>
       <div className="learning-guide-grid">
         {guideMetadata.map((guide) => <article className="learning-guide-card" key={guide.slug}>
           <Link to={guide.path} className="learning-guide-image" aria-label={`Read ${guide.title}`}>
             <GuideImage guide={guide}/>
           </Link>
           <div className="learning-guide-card-copy">
-            <span className="eyebrow">{guide.category}</span>
             <h2><Link to={guide.path}>{guide.title}</Link></h2>
             <p>{guide.description}</p>
-            <Link className="text-link" to={guide.path}>Read guide <span aria-hidden="true">→</span></Link>
           </div>
         </article>)}
       </div>
@@ -50,7 +45,7 @@ function GuideArticle({ guide, content }) {
         <div className="eyebrow">{guide.category}</div>
         <h1>{guide.title}</h1>
         <p className="inner-intro">{content.intro}</p>
-        <p className="guide-byline">Published by Vande Digital Academy · <time dateTime={guide.datePublished}>{guide.dateLabel}</time></p>
+        <p className="guide-byline"><time dateTime={guide.datePublished}>{guide.dateLabel}</time></p>
         <figure className="guide-hero-image">
           <GuideImage guide={guide} alt={guide.imageAlt}/>
         </figure>
@@ -70,12 +65,7 @@ function GuideArticle({ guide, content }) {
         </details>)}
       </section>
       <aside className="guide-course-cta">
-        <div>
-          <span className="eyebrow">TAKE THE NEXT STEP</span>
-          <h2>Explore {guide.courseTitle}.</h2>
-          <p>Review the published course details and ask the academy to confirm current fees, format and batch availability.</p>
-        </div>
-        <Link className="btn btn-dark" to={guide.courseHref}>View program <span aria-hidden="true">↗</span></Link>
+        <Link className="btn btn-dark" to={guide.courseHref}>Explore {guide.courseTitle} <span aria-hidden="true">↗</span></Link>
       </aside>
     </article>
   </main>;
@@ -91,9 +81,7 @@ export default function LearningGuides() {
   const content = learningGuideContent[slug];
   if (!guide || !content) {
     return <main className="inner-page"><div className="container not-found-page">
-      <div className="eyebrow">GUIDE NOT FOUND</div>
-      <h1>This guide isn't here.</h1>
-      <p className="inner-intro">Browse the learning guides or explore academy programs.</p>
+      <h1>Guide not found</h1>
       <div className="not-found-links"><Link className="btn btn-dark" to="/learning-guides">Browse guides</Link><Link className="btn btn-outline" to="/courses">Explore courses</Link></div>
     </div></main>;
   }

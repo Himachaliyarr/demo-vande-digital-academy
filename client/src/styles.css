@@ -668,10 +668,6 @@ body,.header{background-color:var(--paper)}
 }
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--yellow);outline-offset:3px}
 #main-content:focus{outline:none}
-.course-highlights{margin:0 0 20px}
-.course-highlights>span{display:block;margin-bottom:8px;color:#68675f;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.course-highlights ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.course-highlights li{padding:6px 8px;border:1px solid #efe6d4;border-radius:5px;background:#fff;color:#46463f;font-size:9px;line-height:1.35}
 .course-advisor-card,.about-visit-card{
  display:flex;
  align-items:center;
@@ -723,7 +719,6 @@ body,.header{background-color:var(--paper)}
  .course-advisor-card .btn,.about-visit-card .btn{width:100%}
 }
 @media(max-width:480px){
- .course-highlights li{font-size:9px}
  .course-advisor-card,.about-visit-card{padding:21px 17px}
  .contact-hours{margin-left:0}
  .whatsapp-float{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
