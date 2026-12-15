@@ -134,7 +134,7 @@ function Home(){
   </section>
   <section className="section story-section" id="about">
    <div className="container story-grid">
-    <div className="story-image"><OptimizedImage name="academy-students.jpg" alt="Vande Digital Academy classroom in Jodhpur" width="1600" height="1067" loading="lazy" decoding="async"/><div className="image-caption">Vande Digital Academy, Jodhpur.</div></div>
+    <div className="story-image"><OptimizedImage name="our-approach-editing.jpg" alt="Student working on a video-editing project at Vande Digital Academy" width="1150" height="768" loading="lazy" decoding="async"/><div className="image-caption">Vande Digital Academy, Jodhpur.</div></div>
     <div className="story-copy">
      <div className="eyebrow">OUR APPROACH</div><h2>Learn the tools.<br/><em>Use them on real briefs.</em></h2>
      <p className="lead">Build portfolio pieces while practising planning, revisions and delivery.</p>

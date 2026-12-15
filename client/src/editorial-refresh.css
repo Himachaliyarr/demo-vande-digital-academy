@@ -1051,6 +1051,61 @@ h3 {
   }
 }
 
+body {
+  overflow-x: clip;
+}
+
+.footer-grid > div,
+.footer-grid .brand-logo {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.footer-grid a:not(.brand),
+.contact-card > span,
+.contact-hours {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .story-grid,
+  .outcomes-grid,
+  .faq-grid,
+  .form-layout,
+  .workshop-page .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workshop-copy,
+  .workshop-page .lead-form,
+  .contact-card,
+  .contact-hours {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .contact-card {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .lead-form input,
+  .lead-form select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (min-width: 900px) {
   .course-grid .course-card {
     display: grid;

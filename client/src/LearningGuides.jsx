@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { guideMetadata } from './guideMetadata.js';
 import { learningGuideContent } from './learningGuides.js';
