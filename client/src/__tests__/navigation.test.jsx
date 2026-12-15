@@ -59,13 +59,15 @@ describe('academy navigation and FAQ', () => {
     expect(screen.getByRole('link', { name: 'A Practical Video Editing Workflow' })).toHaveAttribute('href', '/learning-guides/video-editing-workflow');
     expect(screen.queryByRole('link', { name: 'Read guide →' })).not.toBeInTheDocument();
   });
-  it('opens the course quick links and marks the active course route', () => {
-    render(<MemoryRouter initialEntries={['/courses/video-editing']}><App /></MemoryRouter>);
+  it('opens course quick links on keyboard focus, not mouse hover', () => {
+    const { container } = render(<MemoryRouter initialEntries={['/courses/video-editing']}><App /></MemoryRouter>);
     const primaryNavigation = within(screen.getByRole('navigation', { name: 'Primary navigation' }));
-    expect(primaryNavigation.getByRole('link', { name: 'Courses' })).toHaveAttribute('aria-current', 'page');
-    const menuToggle = screen.getByRole('button', { name: 'Browse course programs' });
-    fireEvent.click(menuToggle);
-    expect(menuToggle).toHaveAttribute('aria-expanded', 'true');
+    const coursesLink = primaryNavigation.getByRole('link', { name: 'Courses' });
+    expect(coursesLink).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByRole('button', { name: 'Browse course programs' })).not.toBeInTheDocument();
+    fireEvent.mouseEnter(container.querySelector('.nav-course-group'));
+    expect(screen.queryByRole('link', { name: /Video Editing Mastery/ })).not.toBeInTheDocument();
+    fireEvent.focus(coursesLink);
     expect(screen.getByRole('link', { name: /Video Editing Mastery/ })).toHaveAttribute('href', '/courses/video-editing');
   });
   it('removes the student project showcase and its navigation links', () => {
@@ -76,34 +78,25 @@ describe('academy navigation and FAQ', () => {
   });
   it('shows certificate photos and opens the photo preview', () => {
     const { container } = render(<MemoryRouter><App /></MemoryRouter>);
-    expect(screen.getByRole('heading', { name: 'Student certificates' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /View certificate photo:/ })).toHaveLength(5);
-    expect(container.querySelector('.certification-photo-card.is-featured img')).toHaveAttribute('src', '/assets/certificate-presentation-05.jpg');
-    fireEvent.click(screen.getByRole('button', { name: 'View certificate photo: Group certificate presentation' }));
-    expect(screen.getByRole('dialog', { name: 'Group certificate presentation' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Celebrating Our Students’ Achievements' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /View certificate photo:/ })).toHaveLength(8);
+    expect(container.querySelector('.certification-photo-caption')).not.toBeInTheDocument();
+    expect(container.querySelector('.certification-subtitle')).not.toBeInTheDocument();
+    expect(container.querySelector('.certification-photo-card img')).toHaveAttribute('src', '/assets/certificate-66.jpg');
+    fireEvent.click(screen.getAllByRole('button', { name: /View certificate photo: Student receiving a certificate/ })[0]);
+    expect(screen.getByRole('dialog', { name: 'Certificate presentation' })).toBeInTheDocument();
     expect(document.body.style.overflow).toBe('hidden');
     fireEvent.keyDown(document, { key: 'ArrowRight' });
-    expect(screen.getByText('2 of 5')).toBeInTheDocument();
+    expect(screen.getByText('2 of 9')).toBeInTheDocument();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(document.body.style.overflow).toBe('');
   });
-  it('filters gallery to verified photo categories and closes previews with Escape', () => {
+  it('renders the Life at Vande memory gallery', () => {
     const { container } = render(<MemoryRouter><App /></MemoryRouter>);
-    expect(screen.getByRole('heading', { name: 'Life at Vande' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Online sessions/i })).not.toBeInTheDocument();
-    expect(container.querySelectorAll('.student-gallery-card')).toHaveLength(12);
-    const gallery = within(document.getElementById('student-gallery'));
-    expect(gallery.queryByRole('button', { name: 'Project showcase' })).not.toBeInTheDocument();
-    const portraitPhoto = gallery.getByRole('button', { name: 'Preview: Building digital skills' }).querySelector('.student-gallery-image');
-    expect(portraitPhoto.style.getPropertyValue('--gallery-aspect')).toBe('0.8');
-    fireEvent.click(gallery.getByRole('button', { name: 'Workshop events' }));
-    expect(gallery.getByRole('status')).toHaveTextContent('1 photo');
-    fireEvent.click(screen.getByRole('button', { name: 'Preview: A bootcamp award moment' }));
-    expect(screen.getByRole('dialog', { name: 'A bootcamp award moment' })).toBeInTheDocument();
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.queryByText(/no student totals, batch counts or career outcomes/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Life at Vande Digital Academy.' })).toBeInTheDocument();
+    expect(container.querySelectorAll('.student-gallery-card')).toHaveLength(14);
+    expect(container.querySelector('.student-gallery-card img')).toHaveAttribute('src', '/assets/memory-01.jpg');
   });
   it('normalizes trailing slashes for course canonicals and displays breadcrumbs', () => {
     render(<MemoryRouter initialEntries={['/courses/video-editing/']}><App /></MemoryRouter>);

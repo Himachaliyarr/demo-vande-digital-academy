@@ -465,14 +465,14 @@ body,.header{background-color:var(--paper)}
  border-color:var(--line);
  box-shadow:0 16px 38px rgba(43,37,26,.055),0 3px 8px rgba(43,37,26,.035);
 }
-.btn,.nav-cta,.whatsapp-float{will-change:transform}
+.btn,.nav-cta,.whatsapp-float{will-change:auto}
 .btn:hover{
- transform:translate3d(var(--magnet-x,0px),calc(-3px + var(--magnet-y,0px)),0);
+ transform:translate3d(var(--magnet-x,0px),calc(-2px + var(--magnet-y,0px)),0);
  box-shadow:0 12px 26px rgba(25,26,24,.16),0 0 0 1px rgba(255,204,0,.16);
 }
 .btn-dark:hover{box-shadow:0 12px 27px rgba(25,26,24,.2),0 0 22px rgba(255,204,0,.16)}
 .nav-cta:hover{transform:translate3d(var(--magnet-x,0px),calc(-2px + var(--magnet-y,0px)),0)}
-.whatsapp-float:hover{transform:translate3d(var(--magnet-x,0px),calc(-3px + var(--magnet-y,0px)),0)}
+.whatsapp-float:hover{transform:translate3d(var(--magnet-x,0px),calc(-2px + var(--magnet-y,0px)),0)}
 .nav-links>a:not(.nav-cta):focus-visible,.faq-item button:focus-visible{border-radius:4px}
 .admin-tabs button:not(.selected):hover{background:rgba(255,204,0,.12)}
 .admin-table tbody tr:hover{background:rgba(255,204,0,.08)}
@@ -518,24 +518,8 @@ body,.header{background-color:var(--paper)}
  transition:right .25s var(--ease-editorial);
 }
 .nav-links .nav-link:hover,.nav-links .nav-link.is-active{color:#67501e}
-.nav-links .nav-link:hover:after,.nav-links .nav-link.is-active:after{right:0}
-.nav-links .nav-link.is-active:after{height:2px}
-.nav-course-group{position:relative;display:flex;align-items:center;gap:2px}
-.course-menu-toggle{
- width:28px;
- height:34px;
- display:grid;
- place-items:center;
- border:0;
- border-radius:6px;
- color:#66665e;
- background:transparent;
- cursor:pointer;
- transition:color .2s ease,background .2s ease,transform .2s ease;
-}
-.course-menu-toggle:hover,.nav-course-group.menu-active .course-menu-toggle{color:#765719;background:rgba(255,204,0,.13)}
-.course-menu-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
-.course-menu-toggle svg{transition:transform .22s ease}
+.nav-links .nav-link:hover:after{right:0}
+.nav-course-group{position:relative;display:flex;align-items:center}
 .course-mega-menu{
  position:absolute;
  top:calc(100% + 16px);
@@ -554,6 +538,7 @@ body,.header{background-color:var(--paper)}
  transform-origin:top left;
  transition:opacity .2s ease,visibility .2s ease,transform .24s var(--ease-editorial);
 }
+.course-mega-menu:before{position:absolute;top:-16px;right:0;left:0;height:16px;content:""}
 .course-mega-menu.is-open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 .mega-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px 14px;border-bottom:1px solid #f0ece4}
 .mega-menu-heading>span{font:700 12px Manrope,sans-serif;letter-spacing:-.01em;color:#292a26}
@@ -613,7 +598,6 @@ body,.header{background-color:var(--paper)}
  .nav-links .nav-link:after{bottom:0}
  .nav-course-group{min-height:58px;flex-wrap:wrap;border-bottom:1px solid #efe9dd}
  .nav-course-group>.nav-link{flex:1;min-height:58px;font-size:16px}
- .course-menu-toggle{width:44px;height:44px}
  .course-mega-menu,.course-mega-menu.is-open{
   position:static;
   display:none;
@@ -648,7 +632,7 @@ body,.header{background-color:var(--paper)}
  to{opacity:1;transform:translateY(0)}
 }
 @media(prefers-reduced-motion:reduce){
- .header,.brand-logo,.nav-links,.course-menu-toggle,.course-menu-toggle svg,.course-mega-menu,.mega-course-link{transition:none}
+ .header,.brand-logo,.nav-links,.course-mega-menu,.mega-course-link{transition:none}
  .course-mega-menu.is-open{animation:none}
 }
 

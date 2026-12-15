@@ -24,7 +24,6 @@ export default function ReviewsSection() {
       <div className="container">
         <div className="reviews-heading">
           <div>
-            <div className="eyebrow">STUDENT REVIEWS</div>
             <h2 id="reviews-heading">What students say.</h2>
           </div>
           <p>Selected 5-star reviews on Google.</p>
@@ -38,7 +37,6 @@ export default function ReviewsSection() {
               <blockquote>{quote}</blockquote>
               <footer>
                 <b>{name}</b>
-                <span>Google review</span>
               </footer>
             </article>
           ))}

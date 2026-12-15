@@ -5,12 +5,12 @@ export const courses = [
   { id:'ai-bootcamp', eyebrow:'7-DAY OFFLINE BOOTCAMP', title:'AI Content Creation Bootcamp', duration:'7 Days · 2 hrs/day', mode:'Offline · Jodhpur', fee:'₹5,000 early-bird', description:'Create scripts, graphics, reels and campaigns with AI tools.', outcome:'Create a 30-day content calendar, scripts, professional creatives and a short-form video as bootcamp deliverables.', skills:['Prompting and AI-assisted research','Content calendars and scripts','Canva AI graphics and thumbnails','CapCut video editing and captions','Ad copy and campaign planning'], tools:['ChatGPT & Claude','Canva AI','CapCut & Captions','Perplexity & Gemini'], imageName:'content-creation.jpg', imageWidth:1600, imageHeight:900, courseMode:'Onsite', guideHref:'/learning-guides/ai-content-workflow', guideTitle:'A Human-Led AI Content Workflow', href:'/courses/ai-bootcamp' }
 ];
 export const highlights = [
-  ['01','Learn','Understand the idea and workflow first.'],['02','Apply','Do a practical task with real assets.'],['03','Get feedback','A mentor reviews your work.'],['04','Improve','Rework it using that feedback.'],['05','Repeat','Try another task and keep building your portfolio.']
+  ['01','Learn','Understand the idea and workflow first.'],['02','Apply','Do a practical task with real assets.'],['03','Get feedback','A mentor reviews your work.'],['04','Improve','Rework it using that feedback.'],['05','Repeat','Try another practical task.']
 ];
 export const faqs = [
   ['Is the training online or offline?','Format varies by course and batch. Confirm current availability with the academy.'],
   ['Do I need previous experience?','No. Beginner courses start with fundamentals; requirements vary by program.'],
-  ['Do I need my own laptop?','For Premiere Pro, the academy recommends at least 8GB RAM (16GB preferred), an Intel i5 or Ryzen 5 processor, and a dedicated GPU. Confirm requirements for your chosen program with the team.'],
+  ['Do I need my own laptop?','For Premiere Pro, 8GB RAM minimum (16GB preferred), an Intel i5 or Ryzen 5, and a dedicated GPU are recommended. Ask us about other program requirements.'],
   ['Do you guarantee placements or jobs?','No placement or income is guaranteed. Courses focus on practical work and portfolio development.'],
-  ['Can I freelance after completing a course?','Courses cover client briefs, project workflows, revisions and portfolio work.']
+  ['Can I freelance after completing a course?','Training covers client briefs, revisions and portfolio development.']
 ];

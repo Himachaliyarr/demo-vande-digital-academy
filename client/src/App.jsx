@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { ArrowUpRight, ArrowRight, Menu, X, Check, Clock3, MapPin, ChevronDown, GraduationCap, BriefcaseBusiness, MonitorPlay, MessageCircle } from 'lucide-react';
 import { courses, highlights, faqs } from './data';
 import { StudentCertifications, StudentGallery } from './StudentProofSections.jsx';
@@ -63,15 +63,14 @@ function Header(){
   document.addEventListener('keydown',closeOnEscape);
   return()=>document.removeEventListener('keydown',closeOnEscape);
  },[open,coursesOpen]);
- return <header className={`header${scrolled?' is-scrolled':''}${open?' menu-open':''}`}>
+ return <header className={`header theme-dark${scrolled?' is-scrolled':''}${open?' menu-open':''}`}>
   <div className="container nav">
    <Link to="/" className="brand"><OptimizedImage name="vande-logo.png" className="brand-logo" alt="Vande Digital Academy" width="1145" height="951"/></Link>
    <button className="mobile-toggle" type="button" onClick={()=>setOpen(!open)} aria-label={open?'Close navigation':'Open navigation'} aria-controls="primary-navigation" aria-expanded={open}>{open?<X/>:<Menu/>}</button>
    <nav id="primary-navigation" className={open?'nav-links show':'nav-links'} aria-label="Primary navigation">
     <Link to="/" state={{scrollToTop:true}} onClick={()=>{setOpen(false);setCoursesOpen(false)}} className={`nav-link${homeActive?' is-active':''}`} aria-current={homeActive?'page':undefined}>Home</Link>
-    <div className={`nav-course-group${coursesOpen?' menu-active':''}`} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setCoursesOpen(false)}}>
+    <div className={`nav-course-group${coursesOpen?' menu-active':''}`} onFocus={()=>setCoursesOpen(true)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setCoursesOpen(false)}}>
      <Link to="/courses" state={{scrollToTop:true}} onClick={()=>setCoursesOpen(false)} className={`nav-link${coursesActive?' is-active':''}`} aria-current={coursesActive?'page':undefined}>Courses</Link>
-     <button className="course-menu-toggle" type="button" aria-label="Browse course programs" aria-controls="course-mega-menu" aria-expanded={coursesOpen} onClick={()=>setCoursesOpen(!coursesOpen)}><ChevronDown size={15}/></button>
      <div id="course-mega-menu" className={`course-mega-menu${coursesOpen?' is-open':''}`} aria-hidden={!coursesOpen}>
       <div className="mega-menu-heading"><span>Explore programs</span><Link to="/courses" onClick={()=>setCoursesOpen(false)}>View all courses <ArrowUpRight size={15}/></Link></div>
       <div className="mega-menu-grid">{courses.map(course=><Link className="mega-course-link" key={course.id} to={course.href} onClick={()=>setCoursesOpen(false)}><span className="mega-course-icon"><GraduationCap size={17}/></span><span className="mega-course-copy"><b>{course.title}</b><small>{course.duration} · {course.mode}</small></span><ArrowRight className="mega-course-arrow" size={15}/></Link>)}</div>
@@ -88,62 +87,12 @@ function Header(){
 }
 function Footer(){return <footer className="footer" id="contact"><div className="container footer-grid"><div><Link to="/" className="brand footer-brand"><OptimizedImage name="vande-logo.png" className="brand-logo" alt="Vande Digital Academy" width="1145" height="951"/></Link><p>Digital skills training in Jodhpur.</p></div><div><b>Explore</b><Link to="/courses">All courses</Link><Link to="/learning-guides">Learning guides</Link><a href="/#method">Our method</a></div><div><b>Visit us</b><p>24, Pal Link Rd, Kamla Nehru Nagar,<br/>Shyam Nagar, Jodhpur, Rajasthan</p><p>Mon–Sat · 9:00 AM–7:00 PM · Sunday closed</p></div><div><b>Talk to our team</b><a href="tel:+917976653204">+91 79766 53204</a><a href="mailto:contact@vandedigital.com">contact@vandedigital.com</a><a href="https://wa.me/917976653204" target="_blank" rel="noreferrer">WhatsApp advisor ↗</a><a href="https://www.instagram.com/vandedigital_academy/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/vande-digital-academy/posts/?feedView=all" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@VandeDigitalAcademy" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.facebook.com/people/Vande-Digital-Academy/61586468146176/" target="_blank" rel="noopener noreferrer">Facebook</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Vande Digital Academy</span></div></footer>}
 function CourseCard({course,i}){
- return <motion.article className="course-card" aria-labelledby={`course-title-${course.id}`} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} whileHover={{y:-3,transition:{duration:.18,ease:[.22,.68,0,1]}}} viewport={{once:true}} transition={{delay:i*.06}}>
+ return <motion.article className="course-card" aria-labelledby={`course-title-${course.id}`} initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} whileHover={{y:-2,transition:{duration:.3,ease:[.22,1,.36,1]}}} viewport={{once:true}} transition={{delay:Math.min(i*.05,.15),duration:.55,ease:[.22,1,.36,1]}}>
   <div className="course-art"><OptimizedImage name={course.imageName} alt="" width={course.imageWidth} height={course.imageHeight} loading="lazy" decoding="async"/></div>
   <h3 id={`course-title-${course.id}`}>{course.title}</h3>
   <div className="course-meta"><span><Clock3 size={15}/><span>{course.duration}</span></span><span><MapPin size={15}/><span>{course.mode}</span></span></div>
   <div className="course-bottom"><b>{course.fee}</b><Link to={course.href}>Explore program <ArrowRight size={16}/></Link></div>
  </motion.article>
-}
-const heroSlides=[
- {id:'studio',imageName:'academy-hero.png',imageWidth:1335,imageHeight:1178,alt:'Vande Digital Academy editing studio in Jodhpur',caption:'Practical learning in Jodhpur.'},
- {id:'classroom',imageName:'gallery-classroom.jpg',imageWidth:1600,imageHeight:1067,alt:'Students taking part in a classroom learning session at Vande Digital Academy.',caption:'Learning together in the classroom.'},
- {id:'editing',imageName:'gallery-editing-session.jpg',imageWidth:1600,imageHeight:900,alt:'Student practising video editing at a workstation at Vande Digital Academy.',caption:'Build skills through hands-on practice.'},
- {id:'academy',imageName:'academy-students.jpg',imageWidth:1600,imageHeight:1067,alt:'Students at Vande Digital Academy in Jodhpur.',caption:'A focused learning environment.'},
-];
-function HeroPhotoCarousel(){
- const [activeIndex,setActiveIndex]=useState(0);
- const [isFocused,setIsFocused]=useState(false);
- const [reducedMotion,setReducedMotion]=useState(()=>Boolean(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches));
- const activeSlide=heroSlides[activeIndex];
- const backgroundSlide=heroSlides[(activeIndex+1)%heroSlides.length];
-
- React.useEffect(()=>{
-  const media=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
-  if(!media)return;
-  const updatePreference=()=>setReducedMotion(media.matches);
-  media.addEventListener('change',updatePreference);
-  return()=>media.removeEventListener('change',updatePreference);
- },[]);
- React.useEffect(()=>{
-  if(isFocused||reducedMotion)return;
-  const timer=window.setInterval(()=>setActiveIndex(index=>(index+1)%heroSlides.length),2000);
-  return()=>window.clearInterval(timer);
- },[isFocused,reducedMotion]);
-
- return <div className="hero-stage" role="region" aria-label="Academy photo carousel. Focus to pause automatic rotation." aria-roledescription="carousel" tabIndex={0}
-  onFocus={()=>setIsFocused(true)}
-  onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setIsFocused(false)}}
- >
-  <div className="stage-photo-back" aria-hidden="true">
-   <AnimatePresence initial={false}>
-    <motion.div className="stage-photo-back-slide" key={backgroundSlide.id} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.8,ease:[.42,0,.58,1]}}>
-     <OptimizedImage name={backgroundSlide.imageName} alt="" width={backgroundSlide.imageWidth} height={backgroundSlide.imageHeight} decoding="async"/>
-    </motion.div>
-   </AnimatePresence>
-  </div>
-  <div className="stage-photo">
-   <AnimatePresence initial={false}>
-    <motion.div className="stage-photo-slide" key={activeSlide.id} initial={{opacity:0,scale:1.025}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.99}} transition={{duration:.85,ease:[.42,0,.58,1]}}>
-     <OptimizedImage name={activeSlide.imageName} alt={activeSlide.alt} width={activeSlide.imageWidth} height={activeSlide.imageHeight} fetchPriority={activeIndex===0?'high':undefined} decoding="async"/>
-    </motion.div>
-   </AnimatePresence>
-   <span className="stage-index">VANDE / JODHPUR</span>
-   <div className="stage-caption">
-    <div>VANDE DIGITAL ACADEMY<b>{activeSlide.caption}</b></div>
-   </div>
-  </div>
- </div>;
 }
 function Home(){
  const [faq,setFaq]=useState(0);
@@ -154,27 +103,22 @@ function Home(){
     <div className="hero-copy">
      <div className="eyebrow"><span/> PRACTICAL CLASSES IN JODHPUR</div>
      <h1>Don't Just Learn a Skill.<br/>Learn How <em>Real Work Is Done.</em></h1>
-     <p>Vande Digital Academy teaches practical digital skills in Jodhpur. Build portfolio-focused projects, practise real workflows and receive feedback from a mentor as you improve.</p>
+     <p>Learn practical digital skills in Jodhpur through portfolio projects, real workflows and mentor feedback.</p>
      <div className="hero-actions">
       <Link to="/courses" className="btn btn-dark">Explore courses <ArrowUpRight size={18}/></Link>
       <Link to="/workshop" className="btn btn-outline">Book a free workshop <ArrowRight size={17}/></Link>
      </div>
      <div className="hero-proof">
       <div className="proof-icon"><GraduationCap/></div>
-      <div><b>Project-led learning</b><span>Practice / Feedback / Improve</span></div>
-      <div className="proof-divider"/>
-      <div><b>Classes in Jodhpur</b><span>Talk with our team before you join</span></div>
+      <div><b>Project-led learning</b></div>
      </div>
-    </div>
-    <div className="hero-visual">
-     <HeroPhotoCarousel/>
     </div>
    </div>
   </section>
   <section className="section courses-section" id="courses">
    <div className="container">
     <div className="section-heading">
-     <div><h2>Courses</h2></div>
+     <div><div className="eyebrow">CHOOSE YOUR PATH</div><h2>Courses built for<br/><em>real-world work.</em></h2></div>
     </div>
     <div className="course-grid">{courses.map((course,index)=><CourseCard key={course.id} course={course} i={index}/>)}</div>
     <div className="section-link"><Link to="/courses">View all courses <ArrowUpRight size={17}/></Link></div>
@@ -186,7 +130,6 @@ function Home(){
      <div><div className="eyebrow">HOW WE TEACH</div><h2>Learn the basics.<br/><em>Then practise.</em></h2></div>
     </div>
     <div className="method-grid">{highlights.map(([number,title,description])=><div className="method-step" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></div>)}</div>
-    <div className="method-line"><span>LEARN</span><b>→</b><span>APPLY</span><b>→</b><span>GET FEEDBACK</span><b>→</b><span>IMPROVE</span><b>→</b><span>REPEAT</span></div>
    </div>
   </section>
   <section className="section story-section" id="about">
@@ -194,7 +137,7 @@ function Home(){
     <div className="story-image"><OptimizedImage name="academy-students.jpg" alt="Vande Digital Academy classroom in Jodhpur" width="1600" height="1067" loading="lazy" decoding="async"/><div className="image-caption">Vande Digital Academy, Jodhpur.</div></div>
     <div className="story-copy">
      <div className="eyebrow">OUR APPROACH</div><h2>Learn the tools.<br/><em>Use them on real briefs.</em></h2>
-     <p className="lead">Tools are part of the job. So are planning, revisions and delivery. Students practise each step while building portfolio pieces.</p>
+     <p className="lead">Build portfolio pieces while practising planning, revisions and delivery.</p>
      <Link to="/about" className="text-link">Get to know the academy <ArrowUpRight size={17}/></Link>
     </div>
    </div>
@@ -229,7 +172,7 @@ function Courses(){
    <Breadcrumbs items={[{label:'Courses'}]}/>
    <div className="courses-intro">
     <h1>Choose a course</h1>
-    <p className="inner-intro">Compare course focus, duration and listed fees. Confirm current formats and batches with the academy.</p>
+    <p className="inner-intro">Confirm current course formats and batch dates with the academy.</p>
    </div>
    <section className="course-grid" aria-label="Available courses">{courses.map((course,index)=><CourseCard key={course.id} course={course} i={index}/>)}</section>
    <aside className="course-advisor-card">
@@ -294,7 +237,7 @@ function About(){
     <div>
      <div className="eyebrow">ABOUT VANDE</div>
      <h1>Built around<br/><em>practical learning.</em></h1>
-     <p className="inner-intro">Based in Jodhpur, Vande teaches video editing, marketing and AI through hands-on projects and mentor feedback.</p>
+     <p className="inner-intro">Vande Digital Academy offers hands-on video editing, digital marketing and AI training in Jodhpur.</p>
      <Link to="/courses" state={{scrollToTop:true}} className="btn btn-dark">Explore programs <ArrowUpRight size={17}/></Link>
     </div>
     <section className="detail-panel about-method" aria-labelledby="about-method-heading">
@@ -444,7 +387,7 @@ export default function App(){
   if(location.state?.scrollToTop&&window.scrollY>0)window.scrollTo({top:0,left:0,behavior:'auto'});
  },[location.pathname,location.hash,location.state]);
  React.useEffect(()=>{
-  const targets=document.querySelectorAll('.hero-copy,.hero-visual,.courses-section,.dark-section,.story-grid,.certification-section,.student-gallery-section,.outcomes-section,.faq-section,.inner-page .container');
+  const targets=document.querySelectorAll('.hero-copy,.hero-visual,.courses-section,.dark-section,.story-grid,.certification-section,.student-gallery-section,.outcomes-section,.faq-section,.reviews-section,.inner-page .container');
   targets.forEach(el=>el.classList.add('reveal-ready'));
   if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return}
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
@@ -456,8 +399,8 @@ export default function App(){
   const moveMagnet=event=>{
    if(event.pointerType==='touch'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
    const bounds=event.currentTarget.getBoundingClientRect();
-   const x=Math.max(-6,Math.min(6,(event.clientX-bounds.left-bounds.width/2)*.08));
-   const y=Math.max(-5,Math.min(5,(event.clientY-bounds.top-bounds.height/2)*.08));
+   const x=Math.max(-3,Math.min(3,(event.clientX-bounds.left-bounds.width/2)*.04));
+   const y=Math.max(-2,Math.min(2,(event.clientY-bounds.top-bounds.height/2)*.04));
    event.currentTarget.style.setProperty('--magnet-x',`${x}px`);
    event.currentTarget.style.setProperty('--magnet-y',`${y}px`);
   };
